@@ -1,0 +1,108 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-void: #09090B;
+  --color-graphite: #18181B;
+  --color-steel: #27272A;
+  --color-zinc: #A1A1AA;
+  --color-snow: #FAFAFA;
+  --color-scanner: #EF4444;
+  --color-scanner-glow: rgba(239, 68, 68, 0.3);
+  --color-amber: #F59E0B;
+  --color-green: #22C55E;
+  --color-electric: #3B82F6;
+  --color-electric-glow: rgba(59, 130, 246, 0.2);
+  --color-glass: rgba(255, 255, 255, 0.05);
+
+  --font-clash: "Clash Display", sans-serif;
+  --font-general: "General Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
+  html, body {
+    @apply bg-void text-zinc font-general antialiased m-0 p-0 overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-clash text-snow m-0;
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-glow-scanner {
+    text-shadow: 0 0 10px var(--color-scanner-glow);
+  }
+  
+  .border-glass {
+    border-color: var(--color-glass);
+  }
+  
+  /* The CRT Scanline effect overlay */
+  .crt-scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to bottom, transparent 50%, rgba(255, 255, 255, 0.03) 51%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .scan-beam {
+    background: linear-gradient(to bottom, transparent, var(--color-electric-glow), var(--color-electric));
+    box-shadow: 0 0 10px var(--color-electric);
+  }
+}
+
+/* Custom Animations */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-cursor {
+  from, to { border-color: transparent }
+  50% { border-color: var(--color-scanner) }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+@keyframes grid-snake {
+  0% { opacity: 0; background-color: transparent; }
+  10% { opacity: 1; background-color: var(--color-electric); }
+  30% { opacity: 0.3; background-color: transparent; }
+  100% { opacity: 0.1; }
+}
+
+@keyframes scan-sweep {
+  0% { top: 0; opacity: 0; }
+  5% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes crt-scroll {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
